@@ -1,6 +1,6 @@
+import { configDotenv } from "dotenv";
 import app from "./app.js";
 import connDB from "./config/db.js";
-import { configDotenv } from "dotenv";
 
 configDotenv();
 const PORT = process.env.PORT || 5000;
