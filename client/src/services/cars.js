@@ -1,0 +1,58 @@
+export const cars = [
+  {
+    _id: "1",
+    name: "Toyota Innova Crysta",
+    category: "SUV",
+    transmission: "Manual",
+    fuelType: "Diesel",
+    seats: 7,
+    pricePerDay: 3800,
+    securityDeposit: 5000,
+    imageUrl:
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900&q=85",
+    isAvailable: true,
+    featured: true,
+  },
+  {
+    _id: "2",
+    name: "Hyundai Creta",
+    category: "SUV",
+    transmission: "Automatic",
+    fuelType: "Petrol",
+    seats: 5,
+    pricePerDay: 2500,
+    securityDeposit: 4000,
+    imageUrl:
+      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=900&q=85",
+    isAvailable: true,
+    featured: true,
+  },
+  {
+    _id: "3",
+    name: "Mahindra Thar",
+    category: "SUV",
+    transmission: "Manual",
+    fuelType: "Diesel",
+    seats: 4,
+    pricePerDay: 3500,
+    securityDeposit: 5000,
+    imageUrl:
+      "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=900&q=85",
+    isAvailable: true,
+    featured: true,
+  },
+  {
+    _id: "4",
+    name: "Maruti Swift",
+    category: "Hatchback",
+    transmission: "Manual",
+    fuelType: "Petrol",
+    seats: 5,
+    pricePerDay: 1500,
+    securityDeposit: 3000,
+    imageUrl:
+      "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=900&q=85",
+    isAvailable: true,
+    featured: true,
+  },
+];
