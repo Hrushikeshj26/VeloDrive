@@ -1,12 +1,12 @@
 import { useParams, Link } from "react-router-dom";
-import { cars } from "../services/cars.js";
+import { carsData } from "../services/cars.js";
 import { ArrowLeft, Users, Fuel, Settings, ShieldCheck } from "lucide-react";
 
 function CarDetails() {
   const { id } = useParams();
 
   // Find the car matching the URL ID
-  const car = cars.find((item) => item._id === id);
+  const car = carsData.find((item) => item._id === id);
 
   // Show this if the car doesn't exist
   if (!car) {

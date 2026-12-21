@@ -6,9 +6,11 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import CarCard from "../components/cars/CarCard";
-import { cars } from "../services/cars.js";
+import { carsData } from "../services/cars.js";
 
 const Home = () => {
+  const cars = carsData;
+
   return (
     <main className="bg-white">
       {/* Hero Section */}

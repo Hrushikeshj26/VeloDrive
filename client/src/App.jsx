@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Navbar from "./components/common/Navbar";
 import CarDetails from "./pages/CarDetails";
+import Booking from "./pages/Booking";
 function App() {
   return (
     <>
@@ -14,6 +15,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/cars/:id" element={<CarDetails />} />
+        <Route path="/booking/:id" element={<Booking />} />
       </Routes>
     </>
   );

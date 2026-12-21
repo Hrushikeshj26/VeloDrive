@@ -1,4 +1,4 @@
-export const cars = [
+export const carsData = [
   {
     _id: "1",
     name: "Toyota Innova Crysta",
