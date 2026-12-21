@@ -2,27 +2,23 @@ import mongoose from "mongoose";
 
 const rentalEnquirySchema = new mongoose.Schema(
   {
-    carId: { type: mongoose.Schema.Types.ObjectId, ref: "Car", required: true },
-    carName: { type: String, required: true },
-    pickupLocation: { type: String, required: true },
-    dropoffLocation: { type: String, required: true },
-    pickupDate: { type: String, required: true },
-    returnDate: { type: String, required: true },
-    totalDays: { type: Number, required: true },
-    estimatedTotal: { type: Number, required: true },
-    driveType: {
-      type: String,
-      enum: ["Self-Drive", "With Driver"],
-      default: "Self-Drive",
-    },
-    customerPhone: { type: String, default: "" },
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    car: { type: mongoose.Schema.Types.ObjectId, ref: "Car", required: true },
+    pickupDate: { type: Date, required: true },
+    returnDate: { type: Date, required: true },
+    pickupHub: { type: String, required: true, trim: true },
+    dropHub: { type: String, required: true, trim: true },
+    rentalDays: { type: Number, required: true, min: 1 },
+    estimatedFare: { type: Number, required: true, min: 0 },
+    securityDeposit: { type: Number, required: true, min: 0 },
     status: {
       type: String,
-      enum: ["Pending", "Confirmed", "Completed", "Cancelled"],
-      default: "Pending",
+      enum: ["pending", "approved", "rejected", "completed"],
+      default: "pending",
     },
+    adminNote: { type: String, trim: true, default: "" },
   },
-  { timestamps: true },
+  { timestamps: true }
 );
 
-export default mongoose.model("rentalEnquiry", rentalEnquirySchema);
+export default mongoose.model("RentalEnquiry", rentalEnquirySchema);

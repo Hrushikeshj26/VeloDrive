@@ -4,11 +4,11 @@ import {
   getCars,
   updateCar,
 } from "../controllers/carsController.js";
-import { requireAdim } from "../middleware/authMiddleware.js";
+import { requireAdmin } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/", requireAdim, createCar);
+router.post("/", requireAdmin, createCar);
 router.get("/", getCars);
 router.put("/:id", updateCar);
 
