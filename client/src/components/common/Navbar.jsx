@@ -1,95 +1,155 @@
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { useTheme } from "/src/hooks/useTheme";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+
+  const navLinkClass = ({ isActive }) =>
+    isActive
+      ? "text-ink font-semibold"
+      : "text-ink-muted hover:text-ink transition-colors";
 
   return (
-    <nav className="w-full bg-white border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
+    <nav className="sticky px-30 top-0 z-50 w-full border-b bg-surface/90 flex items-center justify-center border-border shadow-lg backdrop-blur transition-colors duration-200">
+      <div className="flex h-18 w-full items-center justify-between px-5 lg:px-8">
         {/* Logo */}
-        <a href="/" className="text-2xl font-bold tracking-tight text-gray-950">
-          VeloDrive<span className="text-gray-400">.</span>
-        </a>
+        <Link
+          to="/"
+          className="text-2xl font-bold tracking-tight text-ink"
+          onClick={() => setIsOpen(false)}
+        >
+          VeloDrive<span className="text-accent">.</span>
+        </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-9 text-sm font-medium text-gray-500">
-          <a href="/" className="text-gray-950">
+        <div className="hidden items-center gap-8 text-sm font-medium md:flex">
+          <NavLink to="/" end className={navLinkClass}>
             Home
-          </a>
-          <a href="/cars" className="hover:text-black transition-colors">
+          </NavLink>
+          <NavLink to="/cars" className={navLinkClass}>
             Explore Cars
-          </a>
+          </NavLink>
           <a
-            href="#how-it-works"
-            className="hover:text-black transition-colors"
+            href="/how-it-works"
+            className="text-ink-muted transition-colors hover:text-ink"
           >
             How It Works
           </a>
-          <a href="#about" className="hover:text-black transition-colors">
+          <a
+            href="/about"
+            className="text-ink-muted transition-colors hover:text-ink"
+          >
             About Us
           </a>
         </div>
 
         {/* Desktop Actions */}
-        <div className="hidden md:flex items-center gap-6">
-          <a
-            href="/login"
-            className="text-sm font-medium text-gray-700 hover:text-black transition"
+        <div className="hidden items-center gap-4 md:flex">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle color theme"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg text-ink transition hover:bg-surface-elevated"
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+
+          <Link
+            to="/login"
+            className="text-sm font-medium text-ink-muted transition hover:text-ink"
           >
             Login
-          </a>
+          </Link>
 
-          <a
-            href="/register"
-            className="flex items-center gap-2 bg-gray-950 text-white px-5 py-3 rounded-lg text-sm font-medium hover:bg-gray-800 transition"
+          <Link
+            to="/register"
+            className="flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink transition hover:bg-accent-hover"
           >
             Get Started
             <ArrowUpRight size={16} />
-          </a>
+          </Link>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-gray-900"
-          aria-label="Toggle navigation"
-          aria-expanded={isOpen}
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle color theme"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg text-ink transition hover:bg-surface-elevated"
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            className="p-1 text-ink"
+            aria-label="Toggle navigation"
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden border-t border-gray-100 px-5 py-6 flex flex-col gap-5 text-sm font-medium text-gray-600">
-          <a href="/" onClick={() => setIsOpen(false)}>
+        <div className="flex flex-col gap-4 border-t border-border bg-surface px-5 py-6 text-sm font-medium text-ink-muted md:hidden">
+          <NavLink
+            to="/"
+            end
+            onClick={() => setIsOpen(false)}
+            className={navLinkClass}
+          >
             Home
-          </a>
+          </NavLink>
 
-          <a href="/cars" onClick={() => setIsOpen(false)}>
+          <NavLink
+            to="/cars"
+            onClick={() => setIsOpen(false)}
+            className={navLinkClass}
+          >
             Explore Cars
-          </a>
+          </NavLink>
 
-          <a href="#how-it-works" onClick={() => setIsOpen(false)}>
+          <a
+            href="/#how-it-works"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-ink"
+          >
             How It Works
           </a>
 
-          <a href="#about" onClick={() => setIsOpen(false)}>
+          <a
+            href="/#about"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-ink"
+          >
             About Us
           </a>
 
-          <a href="/login" onClick={() => setIsOpen(false)}>
-            Login
-          </a>
+          <div className="mt-2 flex flex-col gap-3 border-t border-border pt-4">
+            <Link
+              to="/login"
+              onClick={() => setIsOpen(false)}
+              className="rounded-xl border border-border bg-bg p-3 text-center font-medium text-ink transition hover:bg-surface-elevated"
+            >
+              Login
+            </Link>
 
-          <a
-            href="/register"
-            onClick={() => setIsOpen(false)}
-            className="bg-gray-950 text-white p-3 rounded-lg text-center hover:bg-gray-800 transition"
-          >
-            Get Started
-          </a>
+            <Link
+              to="/register"
+              onClick={() => setIsOpen(false)}
+              className="flex items-center justify-center gap-1.5 rounded-xl bg-accent p-3 text-center font-semibold text-accent-ink transition hover:bg-accent-hover"
+            >
+              Get Started
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
         </div>
       )}
     </nav>

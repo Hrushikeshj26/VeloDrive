@@ -1,87 +1,108 @@
-import { Users, Fuel, Settings2, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Fuel, Settings2, Users } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const CarCard = ({ car }) => {
   return (
-    <div className="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-gray-400 transition duration-300">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md">
       {/* Car Image */}
-      <div className="relative h-52 bg-gray-100 overflow-hidden">
+      <div className="relative aspect-[16/9] overflow-hidden bg-surface-elevated">
         <img
           src={car.imageUrl}
           alt={car.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+
+        {/* Category */}
+        <span className="absolute left-3 top-3 rounded-md border border-white/20 bg-black/40 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+          {car.category}
+        </span>
 
         {/* Availability */}
         <span
-          className={`absolute top-4 left-4 text-xs font-medium px-3 py-1.5 rounded-full ${car.isAvailable
-              ? "bg-white text-green-700"
-              : "bg-white text-red-600"
-            }`}
+          className={`absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md ${
+            car.isAvailable
+              ? "bg-white/95 text-emerald-700"
+              : "bg-black/65 text-white"
+          }`}
         >
-          {car.isAvailable ? "Available" : "Unavailable"}
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              car.isAvailable ? "bg-emerald-500" : "bg-white"
+            }`}
+          />
+          {car.isAvailable ? "Available" : "Booked"}
         </span>
-
-        {/* Featured Badge */}
-        {car.featured && (
-          <span className="absolute top-4 right-4 bg-gray-950 text-white text-xs px-3 py-1.5 rounded-full">
-            Featured
-          </span>
-        )}
       </div>
 
-      {/* Car Details */}
-      <div className="p-5">
-        {/* Name and Category */}
-        <div className="flex justify-between items-start gap-3">
-          <div>
-            <h3 className="text-lg font-semibold text-gray-950">{car.name}</h3>
+      {/* Card Content */}
+      <div className="flex flex-1 flex-col p-4">
+        {/* Name & Price */}
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="truncate text-base font-semibold tracking-tight text-ink transition-colors group-hover:text-accent sm:text-lg">
+            {car.name}
+          </h3>
 
-            <p className="text-sm text-gray-500 mt-1">{car.category}</p>
+          <div className="shrink-0 text-right leading-tight">
+            <p className="text-lg font-bold tracking-tight text-ink">
+              ₹{car.pricePerDay}
+            </p>
+            <p className="text-[11px] text-ink-subtle">/ day</p>
           </div>
-
-          <span className="text-xs border border-gray-200 rounded-md px-2 py-1 text-gray-600 whitespace-nowrap">
-            {car.fuelType}
-          </span>
         </div>
 
-        {/* Specifications */}
-        <div className="flex items-center justify-between gap-2 py-4 mt-4 border-y border-gray-100 text-gray-500 text-xs">
-          <span className="flex items-center gap-1.5">
-            <Users size={15} />
-            {car.seats} Seats
-          </span>
-
-          <span className="flex items-center gap-1.5">
-            <Fuel size={15} />
-            {car.fuelType}
-          </span>
-
-          <span className="flex items-center gap-1.5">
-            <Settings2 size={15} />
+        {/* Inline Specs */}
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-y border-border py-2.5 text-xs font-medium text-ink-muted">
+          <span className="inline-flex items-center gap-1.5">
+            <Settings2 size={14} className="text-accent" />
             {car.transmission}
           </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Fuel size={14} className="text-accent" />
+            {car.fuelType}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Users size={14} className="text-accent" />
+            {car.seats} Seats
+          </span>
         </div>
 
-        {/* Price and Details Button */}
-        <div className="flex items-center justify-between mt-5">
-          <div>
-            <p className="text-xl font-bold text-gray-950">
-              ₹{car.pricePerDay.toLocaleString("en-IN")}
-            </p>
+        {/* Deposit */}
+        <div className="mt-2.5 flex items-center justify-between text-xs">
+          <span className="text-ink-subtle">Refundable deposit</span>
+          <span className="font-semibold text-ink">
+            ₹{car.securityDeposit ?? 3000}
+          </span>
+        </div>
 
-            <p className="text-xs text-gray-500 mt-1">per day</p>
-          </div>
-
-          <a
-            href={`/cars/${car._id}`}
-            className="flex items-center gap-2 bg-gray-950 text-white px-4 py-3 rounded-lg text-sm font-medium hover:bg-gray-800 transition"
+        {/* Actions */}
+        <div className="mt-auto flex items-center gap-2 pt-3.5">
+          <Link
+            to={`/cars/${car._id}`}
+            className="inline-flex flex-1 items-center justify-center rounded-lg border border-border bg-bg px-3 py-2 text-xs font-semibold text-ink transition hover:border-accent/50 hover:bg-surface-elevated sm:text-sm"
           >
-            Details
-            <ArrowUpRight size={16} />
-          </a>
+            View details
+          </Link>
+
+          <Link
+            to={`/booking?carId=${car._id}`}
+            aria-disabled={!car.isAvailable}
+            onClick={(e) => {
+              if (!car.isAvailable) e.preventDefault();
+            }}
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition sm:text-sm ${
+              car.isAvailable
+                ? "bg-accent text-accent-ink hover:bg-accent-hover"
+                : "cursor-not-allowed bg-surface-elevated text-ink-subtle"
+            }`}
+          >
+            {car.isAvailable ? "Book now" : "Unavailable"}
+            <ArrowUpRight size={15} />
+          </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
