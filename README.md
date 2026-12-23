@@ -2,6 +2,10 @@
 
 A full-stack MERN car rental web application where customers can browse vehicles, inspect pricing and details, and submit rental booking enquiries, while administrators can manage cars and review incoming booking requests.
 
+## Demo
+
+![VeloDrive UI Demo](./docs/demo.png)
+
 ## Overview
 
 VeloDrive separates the client and API layers into `frontend/` and `backend/`, using JWT-based authentication for protected workflows and Mongoose schemas to model users, admins, vehicles, and rental enquiries.
