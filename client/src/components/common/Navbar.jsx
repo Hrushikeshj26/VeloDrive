@@ -13,7 +13,7 @@ const Navbar = () => {
       : "text-ink-muted hover:text-ink transition-colors";
 
   return (
-    <nav className="sticky px-30 top-0 z-50 w-full border-b bg-surface/90 flex items-center justify-center border-border shadow-lg backdrop-blur transition-colors duration-200">
+    <nav className="sticky px-50 top-0 z-50 w-full border-b bg-surface/90 flex items-center justify-center border-border shadow-[0_8px_24px_-6px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.45)] backdrop-blur transition-colors duration-200">
       <div className="flex h-18 w-full items-center justify-between px-5 lg:px-8">
         {/* Logo */}
         <Link
@@ -25,7 +25,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-8 text-sm font-medium md:flex">
+        <div className="hidden items-center gap-8 text-base font-medium md:flex">
           <NavLink to="/" end className={navLinkClass}>
             Home
           </NavLink>
@@ -52,7 +52,7 @@ const Navbar = () => {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle color theme"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg text-ink transition hover:bg-surface-elevated"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-bg text-ink transition hover:bg-surface-elevated"
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>

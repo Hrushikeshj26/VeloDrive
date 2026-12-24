@@ -51,11 +51,11 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="border-t border-border bg-surface">
+    <footer className="w-full border-t shadow-[0_-8px_24px_-6px_rgba(0,0,0,0.08)] dark:shadow-[0_-10px_28px_-6px_rgba(0,0,0,0.45)] border-border bg-surface">
 
       {/* Newsletter */}
-      <div className="border-b border-border bg-surface-elevated/60">
-        <div className="mx-40 max-w-8xl flex flex-col justify-between gap-7 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:py-14">
+      <div className="border-b px-50 border-border bg-surface-elevated/60">
+        <div className="flex flex-col justify-between gap-7 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:py-14">
 
           <div className="max-w-lg">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
@@ -118,7 +118,7 @@ const Footer = () => {
       </div>
 
       {/* Main Footer */}
-      <div className="mx-40 max-w-8xl px-5 py-14 sm:px-8 lg:py-16">
+      <div className="mx-50 max-w-8xl px-5 py-14 sm:px-8 lg:py-16">
 
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
 

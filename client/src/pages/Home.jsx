@@ -1,18 +1,17 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
-  MapPin,
   CalendarDays,
-  ShieldCheck,
-  CarFront,
-  Wallet,
   Headphones,
+  MapPin,
+  ShieldCheck,
+  Wallet,
 } from "lucide-react";
 
 import CarCard from "../components/cars/CarCard";
-import { carsData } from "../services/cars.js";
+import { fetchCars } from "../services/api.js";
+import CarImg from "../assets/car2.png"
 
 const Home = () => {
   const navigate = useNavigate();
@@ -20,8 +19,35 @@ const Home = () => {
   const [location, setLocation] = useState("");
   const [pickupDate, setPickupDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
+  const [cars, setCars] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const featuredCars = carsData.filter((car) => car.featured);
+  useEffect(() => {
+    let active = true;
+
+    fetchCars()
+      .then((data) => {
+        if (!active) return;
+        const list = Array.isArray(data) ? data : data.cars || data.data || [];
+        setCars(list);
+      })
+      .catch((err) => {
+        if (active) setError(err.message || "Could not load fleet.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const featuredCars = cars.filter((car) =>
+    Boolean(car.featured ?? car.isFeatured)
+  );
+  const displayCars = (featuredCars.length ? featuredCars : cars).slice(0, 3);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -36,52 +62,62 @@ const Home = () => {
   };
 
   return (
-    <main className="bg-bg text-ink">
-
-
+    <main className="bg-bg mx-50 text-ink">
       {/* HERO */}
-      <section className="mx-30 max-w-8xl overflow-hidden px-5 pt-14 pb-16 sm:px-8 lg:pt-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <section className="px-5 pt-14 pb-16 sm:px-8 lg:pt-20">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
           {/* Left: Content */}
           <div className="flex flex-col items-start text-left lg:col-span-5">
-            {/* Label */}
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5">
-              <span className="h-2 w-2 rounded-full bg-accent" />
-              <span className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
-                Your journey starts here
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                VeloDrive Rentals
               </span>
             </div>
 
-            {/* Title */}
             <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-              Every journey has a destination
-              <span className="mt-2 block text-accent">
-                Make getting there an experience worth remembering.
+              Your next drive starts right here.
+              <span className="mt-1.5 block text-accent">
+                Verified fleet, zero hidden fees.
               </span>
             </h1>
 
-            {/* Description */}
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-muted sm:text-lg">
-              Pick the right car for every trip with simple bookings, transparent
-              daily pricing, and zero hidden fees.
+            <p className="mt-4 max-w-md text-base leading-relaxed text-ink-muted">
+              Simple bookings, transparent daily pricing, and well-maintained cars
+              ready when you are.
             </p>
 
-            {/* Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to="/cars"
-                className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-accent-ink transition hover:bg-accent-hover"
+                className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:bg-accent-hover"
               >
-                Explore our fleet
-                <ArrowRight size={17} />
+                Explore fleet
+                <ArrowRight size={16} />
               </Link>
 
               <a
                 href="#featured"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition hover:bg-surface-elevated"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:bg-surface-elevated"
               >
-                Discover more
+                Featured cars
               </a>
+            </div>
+
+            {/* Minimal inline trust strip */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/70 pt-5 text-sm font-medium text-ink-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck size={15} className="text-accent" />
+                Verified fleet
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Wallet size={15} className="text-accent" />
+                Transparent pricing
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Headphones size={15} className="text-accent" />
+                24/7 support
+              </span>
             </div>
           </div>
 
@@ -89,18 +125,15 @@ const Home = () => {
           <div className="relative flex w-full items-center justify-center lg:col-span-7">
             <div className="pointer-events-none absolute inset-x-0 bottom-4 mx-auto h-24 w-3/4 rounded-full bg-accent/15 blur-3xl" />
             <img
-              src="https://imgs.search.brave.com/Fhm2NKfnkIQ-ueY1BBAJnMkLYl6xESVJWMjt2ADuCik/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dC5hdXRvY2FyaW5k/aWEuY29tL3N0YXRp/Yy9ob21lcGFnZS1j/YXJvdXNlbC8yMDI2/MTExOF8wNjE4NTZf/NzdhYTFlZjQucG5n/P3c9NzI4JnE9NzUm/Zm09YXV0bw"
-              alt="Featured VeloDrive car"
-              className="relative z-10 h-auto w-full max-w-3xl object-contain drop-shadow-2xl"
+              src={CarImg}
+              className="relative z-10 h-auto w-full max-w-2xl object-contain drop-shadow-2xl lg:max-w-6xl lg:scale-105"
             />
           </div>
         </div>
       </section>
 
-
-
       {/* BOOKING SEARCH */}
-      <section className="mx-30 max-w-8xl px-5 sm:px-8">
+      <section className="px-5 -mt-10 sm:px-8">
         <form
           onSubmit={handleSearch}
           className="rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6"
@@ -115,7 +148,6 @@ const Home = () => {
           </div>
 
           <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
-
             {/* Location */}
             <div className="lg:col-span-4">
               <label className="mb-2 block text-xs font-semibold text-ink-muted">
@@ -124,7 +156,6 @@ const Home = () => {
 
               <div className="flex items-center gap-3 rounded-xl border border-border bg-bg px-3.5 py-3.5 transition focus-within:border-accent">
                 <MapPin size={18} className="shrink-0 text-accent" />
-
                 <input
                   type="text"
                   value={location}
@@ -143,7 +174,6 @@ const Home = () => {
 
               <div className="flex items-center gap-3 rounded-xl border border-border bg-bg px-3.5 py-3.5 transition focus-within:border-accent">
                 <CalendarDays size={18} className="shrink-0 text-accent" />
-
                 <input
                   type="date"
                   value={pickupDate}
@@ -163,7 +193,6 @@ const Home = () => {
 
               <div className="flex items-center gap-3 rounded-xl border border-border bg-bg px-3.5 py-3.5 transition focus-within:border-accent">
                 <CalendarDays size={18} className="shrink-0 text-accent" />
-
                 <input
                   type="date"
                   value={returnDate}
@@ -185,106 +214,71 @@ const Home = () => {
                 <ArrowRight size={17} />
               </button>
             </div>
-
           </div>
         </form>
       </section>
 
-      {/* WHY VELODRIVE */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-        <div className="grid gap-6 md:grid-cols-3">
-
-          <div className="flex gap-4 rounded-2xl border border-border bg-surface p-5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
-              <ShieldCheck size={21} />
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold">Drive with confidence</h3>
-              <p className="mt-1 text-sm leading-6 text-ink-muted">
-                Reliable vehicles and support when you need it.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex gap-4 rounded-2xl border border-border bg-surface p-5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
-              <Wallet size={21} />
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold">Transparent pricing</h3>
-              <p className="mt-1 text-sm leading-6 text-ink-muted">
-                Clear rental costs without unexpected surprises.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex gap-4 rounded-2xl border border-border bg-surface p-5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
-              <Headphones size={21} />
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold">Here when you need us</h3>
-              <p className="mt-1 text-sm leading-6 text-ink-muted">
-                Assistance to make every journey easier.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
       {/* FEATURED CARS */}
-      <section
-        id="featured"
-        className="mx-30 max-w-8xl scroll-mt-24 px-5 pb-24 sm:px-8"
-      >
-        <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
+      <section id="featured" className="px-5 mt-20 pb-16 sm:px-8">
+        <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-              EXPLORE OUR COLLECTION
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+              Handpicked Fleet
             </p>
-
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Find your next ride.
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              Featured cars
             </h2>
-
-            <p className="mt-2 text-sm text-ink-muted">
-              A selection of cars ready for your next adventure.
-            </p>
           </div>
 
           <Link
             to="/cars"
-            className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold transition hover:bg-surface-elevated"
+            className="text-sm font-semibold text-accent transition hover:text-accent-hover"
           >
-            View all cars
-            <ArrowRight size={16} />
+            View all
           </Link>
         </div>
 
-        {featuredCars.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredCars.map((car) => (
-              <CarCard key={car._id} car={car} />
+        {loading && (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[0, 1, 2].map((n) => (
+              <div
+                key={n}
+                className="h-72 animate-pulse rounded-2xl border border-border bg-surface"
+              />
             ))}
           </div>
-        ) : (
-          <div className="rounded-2xl border border-border bg-surface p-12 text-center">
-            <CarFront className="mx-auto text-ink-subtle" size={32} />
-            <p className="mt-4 font-semibold">No featured cars available</p>
-            <p className="mt-2 text-sm text-ink-muted">
-              Explore our complete fleet instead.
-            </p>
-            <Link
-              to="/cars"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent"
-            >
-              Browse all cars <ArrowRight size={16} />
+        )}
+
+        {!loading && error && (
+          <p className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-500">
+            {error}
+          </p>
+        )}
+
+        {!loading && !error && displayCars.length === 0 && (
+          <div className="rounded-2xl border border-border bg-surface p-6 text-sm text-ink-muted">
+            No cars available right now.{" "}
+            <Link to="/cars" className="font-semibold text-accent hover:underline">
+              Check full fleet
             </Link>
           </div>
         )}
-      </section>
 
+        {!loading && !error && displayCars.length > 0 && (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {displayCars.map((car) => (
+              <CarCard key={car._id} car={car} />
+            ))}
+          </div>
+        )}
+        {!loading && !error && displayCars.length > 0 && (
+          <div className="grid mt-10 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {displayCars.map((car) => (
+              <CarCard key={car._id} car={car} />
+            ))}
+          </div>
+        )}
+      </section>
     </main>
   );
 };
