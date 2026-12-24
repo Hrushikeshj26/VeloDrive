@@ -4,7 +4,7 @@ A full-stack MERN car rental web application where customers can browse vehicles
 
 ## Demo
 
-![VeloDrive UI Demo](./client/src/assets/demo.png)
+![VeloDrive UI Demo](.client/src/assets/demo.png)
 
 ## Overview
 
