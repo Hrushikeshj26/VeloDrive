@@ -64,7 +64,7 @@ const Home = () => {
   return (
     <main className="bg-bg mx-50 text-ink">
       {/* HERO */}
-      <section className="px-5 pt-14 pb-16 sm:px-8 lg:pt-20">
+      <section className="px-5 -mt-5 pt-14 pb-16 sm:px-8 lg:pt-20">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
           {/* Left: Content */}
           <div className="flex flex-col items-start text-left lg:col-span-5">
@@ -75,7 +75,7 @@ const Home = () => {
               </span>
             </div>
 
-            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            <h1 className="text-5xl font-[900] leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-7xl">
               Your next drive starts right here.
               <span className="mt-1.5 block text-accent">
                 Verified fleet, zero hidden fees.
