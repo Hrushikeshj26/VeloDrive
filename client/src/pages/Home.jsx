@@ -265,14 +265,7 @@ const Home = () => {
         )}
 
         {!loading && !error && displayCars.length > 0 && (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {displayCars.map((car) => (
-              <CarCard key={car._id} car={car} />
-            ))}
-          </div>
-        )}
-        {!loading && !error && displayCars.length > 0 && (
-          <div className="grid mt-10 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {displayCars.map((car) => (
               <CarCard key={car._id} car={car} />
             ))}

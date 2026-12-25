@@ -67,26 +67,28 @@ export default function Cars() {
   }, [cars, filters]);
 
   return (
-    <div className="space-y-6 mx-30 py-8">
-      <CarFilters
-        filters={filters}
-        onChange={setFilters}
-        onReset={() => setFilters({ ...DEFAULT_FILTERS, maxPrice: options.maxPrice })}
-        options={options}
-        totalCount={cars.length}
-        filteredCount={filteredCars.length}
-      />
+    <main className="bg-bg mx-50 text-ink">
+      <section className="space-y-6 px-5 py-8 sm:px-8">
+        <CarFilters
+          filters={filters}
+          onChange={setFilters}
+          onReset={() => setFilters({ ...DEFAULT_FILTERS, maxPrice: options.maxPrice })}
+          options={options}
+          totalCount={cars.length}
+          filteredCount={filteredCars.length}
+        />
 
-      {loading && <p className="text-sm text-ink-muted">Loading fleet...</p>}
-      {error && <p className="text-sm text-red-500">{error}</p>}
+        {loading && <p className="text-sm text-ink-muted">Loading fleet...</p>}
+        {error && <p className="text-sm text-red-500">{error}</p>}
 
-      {!loading && !error && (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredCars.map((car) => (
-            <CarCard key={car._id} car={car} />
-          ))}
-        </div>
-      )}
-    </div>
+        {!loading && !error && (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {filteredCars.map((car) => (
+              <CarCard key={car._id} car={car} />
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
   );
 }
