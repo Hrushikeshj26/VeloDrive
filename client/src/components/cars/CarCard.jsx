@@ -16,25 +16,25 @@ const CarCard = ({ car }) => {
   const deposit = car?.securityDeposit ?? 3000;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-md">
+    <article className="group relative flex h-full flex-col border border-border bg-surface transition-colors duration-200 hover:border-accent/60">
       {/* Image */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-surface-elevated">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-surface-elevated">
         <img
           src={car?.imageUrl}
           alt={car?.name || "Car"}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
 
-        <div className="absolute left-2.5 top-2.5 flex flex-wrap items-center gap-1.5">
+        <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
           {car?.category && (
-            <span className="rounded-full bg-white/92 px-2 py-0.5 text-[10px] font-semibold text-zinc-800 shadow-sm backdrop-blur">
+            <span className="rounded-sm border border-border bg-surface/95 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-ink backdrop-blur">
               {car.category}
             </span>
           )}
           {car?.featured && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-accent-ink shadow-sm">
+            <span className="inline-flex items-center gap-1 rounded-sm border border-accent bg-accent px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-accent-ink">
               <Sparkles size={10} />
               Featured
             </span>
@@ -42,67 +42,76 @@ const CarCard = ({ car }) => {
         </div>
 
         <span
-          className={`absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold shadow-sm backdrop-blur ${
+          className={`absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider backdrop-blur ${
             isAvailable
-              ? "bg-emerald-50/95 text-emerald-700 ring-1 ring-emerald-200/80"
-              : "bg-zinc-900/80 text-zinc-100 ring-1 ring-white/10"
+              ? "border-emerald-500/30 bg-surface/95 text-emerald-700"
+              : "border-border bg-ink/85 text-bg"
           }`}
         >
           <span
-            className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-500" : "bg-zinc-400"}`}
+            className={`h-1.5 w-1.5 ${isAvailable ? "bg-emerald-500" : "bg-bg/60"}`}
           />
           {isAvailable ? "Available" : "Booked"}
         </span>
 
-        <div className="absolute bottom-2.5 left-2.5 inline-flex items-end gap-1 rounded-lg bg-black/35 px-2 py-1 text-white backdrop-blur-md">
-          <span className="text-base font-bold leading-none tracking-tight">
+        <div className="absolute bottom-2.5 left-2.5 inline-flex items-end gap-1 rounded-sm border border-border bg-surface/95 px-2 py-1 text-ink shadow-sm backdrop-blur">
+          <span className="font-mono text-base font-semibold leading-none tracking-tight">
             {formatINR(pricePerDay)}
           </span>
-          <span className="pb-px text-[10px] font-medium text-white/80">/ day</span>
+          <span className="pb-px font-mono text-[10px] font-medium text-ink-subtle">
+            / day
+          </span>
         </div>
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col p-3">
+      <div className="flex flex-1 flex-col p-4">
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-subtle">
-            {car?.brand || car?.category || "VeloDrive"} · Self-drive
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-subtle">
+            {car?.brand || car?.category || "VeloDrive"} · Self-drive or driver
           </p>
-          <h3 className="mt-0.5 truncate text-base font-semibold tracking-tight text-ink" title={car?.name}>
+          <h3
+            className="mt-1 truncate text-base font-semibold tracking-tight text-ink"
+            title={car?.name}
+          >
             {car?.name || "Unnamed car"}
           </h3>
         </div>
 
         {/* Specs */}
-        <div className="mt-3 grid grid-cols-3 gap-1.5">
-          <div className="flex items-center justify-center gap-1.5 rounded-lg bg-bg px-2 py-1.5 text-[11px] font-medium text-ink ring-1 ring-border/60">
+        <div className="mt-3 grid grid-cols-3 divide-x divide-border border border-border">
+          <div className="flex items-center justify-center gap-1.5 px-2 py-2 text-[11px] font-medium text-ink">
             <Settings2 size={13} className="shrink-0 text-accent" />
             <span className="truncate">{car?.transmission || "—"}</span>
           </div>
-          <div className="flex items-center justify-center gap-1.5 rounded-lg bg-bg px-2 py-1.5 text-[11px] font-medium text-ink ring-1 ring-border/60">
+          <div className="flex items-center justify-center gap-1.5 px-2 py-2 text-[11px] font-medium text-ink">
             <Fuel size={13} className="shrink-0 text-accent" />
             <span className="truncate">{car?.fuelType || "—"}</span>
           </div>
-          <div className="flex items-center justify-center gap-1.5 rounded-lg bg-bg px-2 py-1.5 text-[11px] font-medium text-ink ring-1 ring-border/60">
+          <div className="flex items-center justify-center gap-1.5 px-2 py-2 text-[11px] font-medium text-ink">
             <Users size={13} className="shrink-0 text-accent" />
-            <span className="truncate">{car?.seats ? `${car.seats} Seats` : "—"}</span>
+            <span className="truncate">
+              {car?.seats ? `${car.seats} Seats` : "—"}
+            </span>
           </div>
         </div>
 
         {/* Deposit */}
-        <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-border/70 pt-2.5 text-xs">
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-2.5 text-xs">
           <span className="inline-flex items-center gap-1.5 text-ink-muted">
             <ShieldCheck size={13} className="shrink-0 text-accent" />
             Refundable deposit
           </span>
-          <span className="font-semibold text-ink">{formatINR(deposit)}</span>
+          <span className="font-mono font-semibold text-ink">
+            {formatINR(deposit)}
+          </span>
         </div>
 
         {/* Actions */}
         <div className="mt-3 grid grid-cols-2 gap-2">
           <Link
             to={`/cars/${car?._id}`}
-            className="inline-flex items-center justify-center rounded-lg border border-border bg-transparent px-3 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent/40 hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring-accent"
+            className="inline-flex items-center justify-center rounded-md border border-border bg-transparent px-3 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent/50 hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring-accent"
           >
             Details
           </Link>
@@ -114,10 +123,10 @@ const CarCard = ({ car }) => {
             onClick={(e) => {
               if (!isAvailable) e.preventDefault();
             }}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring-accent ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring-accent ${
               isAvailable
-                ? "bg-accent text-accent-ink hover:bg-accent-hover"
-                : "pointer-events-none bg-surface-elevated text-ink-subtle ring-1 ring-border"
+                ? "border-accent bg-accent text-accent-ink hover:border-accent-hover hover:bg-accent-hover"
+                : "pointer-events-none border-border bg-surface-elevated text-ink-subtle"
             }`}
           >
             {isAvailable ? "Book now" : "Unavailable"}

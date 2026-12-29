@@ -9,6 +9,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { CornerMarks, Eyebrow } from "../components/common/Blueprint.jsx";
 
 const values = [
   {
@@ -54,19 +55,19 @@ const benefits = [
 
 const About = () => {
   return (
-    <main className="bg-bg mx-50 text-ink">
+    <main className="bg-bg mx-4 text-ink sm:mx-8 lg:mx-50">
       {/* Hero */}
-      <section className="px-5 pt-14 pb-14 sm:px-8 lg:pt-20 lg:pb-16">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+      <section className="relative border-b border-border bp-grid px-5 py-12 sm:px-8 lg:py-16">
+        <div className="relative grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1.5">
+              <span className="h-1.5 w-1.5 bg-accent" />
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-muted">
                 About VeloDrive
               </span>
             </div>
 
-            <h1 className="max-w-xl text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl">
+            <h1 className="max-w-xl text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl">
               Every journey deserves a{" "}
               <span className="text-accent">better beginning.</span>
             </h1>
@@ -80,7 +81,7 @@ const About = () => {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to="/cars"
-                className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:bg-accent-hover"
+                className="inline-flex items-center gap-2 rounded-md border border-accent bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:border-accent-hover hover:bg-accent-hover"
               >
                 Explore our cars
                 <ArrowRight size={16} />
@@ -88,7 +89,7 @@ const About = () => {
 
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:bg-surface-elevated"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:border-accent/50 hover:bg-surface-elevated"
               >
                 Get in touch
                 <ArrowUpRight size={16} />
@@ -96,37 +97,32 @@ const About = () => {
             </div>
           </div>
 
-          <div className="relative">
-            <div className="overflow-hidden rounded-2xl border border-border bg-surface-elevated">
+          <div className="relative border border-border bg-surface p-3">
+            <CornerMarks />
+            <div className="overflow-hidden border border-border bg-surface-elevated">
               <img
                 src="https://imgs.search.brave.com/crmrD7xN4Qbl4XLIbOF-KGVAjxwHGE-A469Ey7CIe3k/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dC5hdXRvY2FyaW5k/aWEuY29tL3N0YXRp/Yy9ob21lcGFnZS1j/YXJvdXNlbC8yMDI2/MTExOF8wNjIyNDhf/ZjQzYWJlNjMucG5n/P3c9NzI4JnE9NzUm/Zm09YXV0bw"
                 alt="Car on an open road"
-                className="h-[300px] w-full object-cover sm:h-[400px]"
+                className="aspect-[4/3] w-full object-cover"
               />
             </div>
-
-            <div className="absolute -bottom-5 left-4 rounded-xl border border-border bg-surface p-4 shadow-md sm:left-6">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                  <Route size={20} />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-ink">Your journey</p>
-                  <p className="text-xs text-ink-muted">Starts with the right ride.</p>
-                </div>
-              </div>
+            <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-subtle">
+              <span className="inline-flex items-center gap-2 text-ink-muted">
+                <Route size={14} className="text-accent" />
+                Starts with the right ride.
+              </span>
+              <span>Fig. 01</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* Our Story */}
-      <section className="px-5 pb-14 sm:px-8">
-        <div className="grid gap-8 rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-              Our story
-            </p>
+      <section className="px-5 py-14 sm:px-8">
+        <div className="relative grid border border-border bg-surface bp-grid lg:grid-cols-2">
+          <CornerMarks />
+          <div className="p-6 sm:p-8 lg:p-10">
+            <Eyebrow>Our story</Eyebrow>
             <h2 className="mt-3 max-w-md text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               Making every drive feel simpler.
             </h2>
@@ -136,7 +132,7 @@ const About = () => {
             </p>
           </div>
 
-          <div className="space-y-4 text-sm leading-7 text-ink-muted sm:text-base">
+          <div className="space-y-4 border-t border-border p-6 text-sm leading-7 text-ink-muted sm:p-8 lg:border-t-0 lg:border-l lg:p-10 sm:text-base">
             <p>
               We believe getting from one place to another should be the easy
               part of your plans. Finding the right rental car shouldn't involve
@@ -159,9 +155,7 @@ const About = () => {
       {/* Values */}
       <section className="px-5 pb-14 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-            What matters to us
-          </p>
+          <Eyebrow>What matters to us</Eyebrow>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             The values behind every drive.
           </h2>
@@ -170,23 +164,29 @@ const About = () => {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-3">
           {values.map((value, index) => {
             const Icon = value.icon;
             return (
               <article
                 key={value.title}
-                className="rounded-2xl border border-border bg-surface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-md"
+                className="bg-surface p-6 transition-colors duration-200 hover:bg-bg"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-bg text-accent">
                     <Icon size={20} />
                   </div>
-                  <span className="text-xs font-semibold text-ink-subtle">0{index + 1}</span>
+                  <span className="font-mono text-[11px] font-medium text-ink-subtle">
+                    0{index + 1}
+                  </span>
                 </div>
 
-                <h3 className="mt-5 text-base font-semibold text-ink">{value.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-ink-muted">{value.description}</p>
+                <h3 className="mt-5 text-base font-semibold text-ink">
+                  {value.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-ink-muted">
+                  {value.description}
+                </p>
               </article>
             );
           })}
@@ -196,18 +196,17 @@ const About = () => {
       {/* Why Choose Us */}
       <section className="px-5 pb-14 sm:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div className="overflow-hidden rounded-2xl border border-border bg-surface-elevated">
+          <div className="relative border border-border bg-surface p-3">
+            <CornerMarks />
             <img
               src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=85"
               alt="Interior of a modern car"
-              className="h-[300px] w-full object-cover sm:h-[420px]"
+              className="aspect-[4/3] w-full border border-border object-cover"
             />
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-              The VeloDrive difference
-            </p>
+            <Eyebrow>The VeloDrive difference</Eyebrow>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               More clarity. Less hassle. Better journeys.
             </h2>
@@ -216,19 +215,18 @@ const About = () => {
               your next rental car.
             </p>
 
-            <div className="mt-7 space-y-4">
+            <div className="mt-7 divide-y divide-border border-y border-border">
               {benefits.map((benefit) => {
                 const Icon = benefit.icon;
                 return (
-                  <div
-                    key={benefit.title}
-                    className="flex gap-4 rounded-xl border border-border bg-surface p-4"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                  <div key={benefit.title} className="flex gap-4 py-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-accent">
                       <Icon size={19} />
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold text-ink">{benefit.title}</h3>
+                      <h3 className="text-sm font-semibold text-ink">
+                        {benefit.title}
+                      </h3>
                       <p className="mt-1 text-sm leading-6 text-ink-muted">
                         {benefit.description}
                       </p>
@@ -243,24 +241,24 @@ const About = () => {
 
       {/* Closing CTA */}
       <section className="px-5 pb-16 sm:px-8">
-        <div className="relative overflow-hidden rounded-2xl bg-[#171717] px-6 py-10 text-white sm:px-10 sm:py-12">
-          <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10" />
-          <div className="pointer-events-none absolute -right-4 -top-10 h-36 w-36 rounded-full border border-white/10" />
+        <div className="relative overflow-hidden border border-ink bg-ink px-6 py-10 text-bg bp-grid-dark sm:px-10 sm:py-12">
+          <CornerMarks className="text-bg/40" />
 
           <div className="relative max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#c28a5b]">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-bg/60">
               Your next journey awaits
             </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-bg sm:text-4xl">
               Ready to find your next ride?
             </h2>
-            <p className="mt-4 max-w-lg text-sm leading-7 text-white/70 sm:text-base">
-              Explore our collection and find a car that makes every mile worthwhile.
+            <p className="mt-4 max-w-lg text-sm leading-7 text-bg/70 sm:text-base">
+              Explore our collection and find a car that makes every mile
+              worthwhile.
             </p>
 
             <Link
               to="/cars"
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#c28a5b] px-5 py-3 text-sm font-semibold text-[#171717] transition hover:bg-[#d6a47f]"
+              className="mt-7 inline-flex items-center gap-2 rounded-md border border-accent bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:border-accent-hover hover:bg-accent-hover"
             >
               Explore cars
               <ArrowRight size={16} />

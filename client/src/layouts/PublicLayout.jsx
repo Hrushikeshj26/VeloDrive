@@ -4,9 +4,9 @@ import Footer from "../components/common/Footer";
 
 export default function PublicLayout() {
   return (
-    <div className="flex min-h-screen items-center justify-center flex-col bg-bg text-ink transition-colors duration-200">
+    <div className="flex min-h-screen flex-col bg-bg text-ink transition-colors duration-200">
       <Navbar />
-      <main className="justify-between flex-1 px-4 sm:px-6 lg:px-8">
+      <main className="flex-1">
         <Outlet />
       </main>
       <Footer />

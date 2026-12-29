@@ -1,6 +1,5 @@
 import express from "express";
 import {
-  createEnquiry,
   getMyEnquiries,
   getAllEnquiries,
   updateEnquiryStatus,
@@ -10,7 +9,7 @@ import { requireUser, requireAdmin } from "../middleware/authMiddleware.js";
 const router = express.Router();
 
 // Customer routes
-router.post("/", requireUser, createEnquiry);
+// (New bookings are created in /api/payments/create-order with a Razorpay order)
 router.get("/mine", requireUser, getMyEnquiries);
 
 // Admin routes

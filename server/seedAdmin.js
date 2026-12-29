@@ -1,3 +1,6 @@
+// Creates the default admin account once.
+// Run with: node seedAdmin.js
+// Default login -> username: admin | password: admin@1234
 import "dotenv/config";
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
@@ -14,10 +17,11 @@ const seed = async () => {
     process.exit(0);
   }
 
+  // Passwords are always stored hashed, never as plain text.
   const hashedPassword = await bcrypt.hash("admin@1234", 10);
   await Admin.create({ username, password: hashedPassword });
 
-  console.log("Seeded Admin= username: admin | password: admin@1234");
+  console.log("Seeded Admin -> username: admin | password: admin@1234");
   process.exit(0);
 };
 

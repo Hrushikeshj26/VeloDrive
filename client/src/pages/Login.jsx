@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
-import { loginUser } from "../services/api.js";
+import toast from "react-hot-toast";
+import { useAuth } from "../context/AuthContext.jsx";
+import { CornerMarks, Eyebrow } from "../components/common/Blueprint.jsx";
 
 const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { login } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -14,7 +17,10 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const redirectTo = location.state?.from?.pathname || "/";
+  // If the user was redirected here from a protected page (e.g. /booking/123),
+  // send them back there after login. Otherwise go to home.
+  const from = location.state?.from;
+  const redirectTo = from ? `${from.pathname}${from.search || ""}` : "/";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,18 +28,8 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const data = await loginUser({
-        email: email.trim(),
-        password,
-        rememberMe,
-      });
-
-      if (rememberMe && data.user) {
-        localStorage.setItem("velodrive-user", JSON.stringify(data.user));
-      } else {
-        localStorage.removeItem("velodrive-user");
-      }
-
+      await login({ email: email.trim(), password });
+      toast.success("Welcome back!");
       navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(err.message || "Unable to reach the server. Try again.");
@@ -43,21 +39,21 @@ const Login = () => {
   };
 
   return (
-    <main className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-bg px-5 py-12 text-ink transition-colors duration-200">
-      <div className="w-full max-w-md rounded-3xl border border-border bg-surface p-7 shadow-sm sm:p-10">
+    <main className="relative flex min-h-[calc(100vh-80px)] items-center justify-center bg-bg px-5 py-12 text-ink bp-grid transition-colors duration-200">
+      <div className="relative w-full max-w-md border border-border bg-surface p-7 shadow-sm sm:p-10">
+        <CornerMarks />
+
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-8 border-b border-border pb-7">
           <Link
             to="/"
-            className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition hover:text-ink"
+            className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition hover:text-ink"
           >
             <ArrowLeft size={16} />
             Back to home
           </Link>
 
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-            Customer Sign In
-          </p>
+          <Eyebrow>Customer Sign In</Eyebrow>
 
           <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-ink">
             Welcome back
@@ -72,7 +68,7 @@ const Login = () => {
         {error && (
           <div
             role="alert"
-            className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-500"
+            className="mb-5 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-500"
           >
             {error}
           </div>
@@ -95,27 +91,18 @@ const Login = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm text-ink placeholder:text-ink-subtle outline-none transition focus:border-accent focus:ring-2 focus:ring-ring-accent/30"
+              className="w-full rounded-md border border-border bg-bg px-4 py-3 text-sm text-ink placeholder:text-ink-subtle outline-none transition focus:border-accent focus:ring-2 focus:ring-ring-accent/30"
               required
             />
           </div>
 
           <div>
-            <div className="mb-2 flex items-center justify-between">
-              <label
-                htmlFor="login-password"
-                className="text-sm font-medium text-ink"
-              >
-                Password
-              </label>
-
-              <Link
-                to="/forgot-password"
-                className="text-xs font-medium text-ink-muted transition hover:text-accent"
-              >
-                Forgot password?
-              </Link>
-            </div>
+            <label
+              htmlFor="login-password"
+              className="mb-2 block text-sm font-medium text-ink"
+            >
+              Password
+            </label>
 
             <div className="relative">
               <input
@@ -125,7 +112,7 @@ const Login = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full rounded-xl border border-border bg-bg py-3 pr-11 pl-4 text-sm text-ink placeholder:text-ink-subtle outline-none transition focus:border-accent focus:ring-2 focus:ring-ring-accent/30"
+                className="w-full rounded-md border border-border bg-bg py-3 pr-11 pl-4 text-sm text-ink placeholder:text-ink-subtle outline-none transition focus:border-accent focus:ring-2 focus:ring-ring-accent/30"
                 required
               />
 
@@ -133,7 +120,7 @@ const Login = () => {
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-ink-subtle transition hover:text-ink"
+                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-sm p-1 text-ink-subtle transition hover:text-ink"
               >
                 {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
               </button>
@@ -146,7 +133,7 @@ const Login = () => {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="h-4 w-4 rounded border-border accent-orange-500"
+                className="h-4 w-4 rounded-sm border-border accent-accent"
               />
               Remember me
             </label>
@@ -155,7 +142,7 @@ const Login = () => {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3.5 text-sm font-semibold text-accent-ink transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-md border border-accent bg-accent py-3.5 text-sm font-semibold text-accent-ink transition hover:border-accent-hover hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Signing in..." : "Login"}
             <ArrowRight size={17} />
@@ -163,10 +150,11 @@ const Login = () => {
         </form>
 
         {/* Registration Link */}
-        <p className="mt-8 text-center text-sm text-ink-muted">
+        <p className="mt-8 border-t border-border pt-6 text-center text-sm text-ink-muted">
           Don&apos;t have an account?{" "}
           <Link
             to="/register"
+            state={{ from }}
             className="font-semibold text-accent transition hover:text-accent-hover"
           >
             Create account
