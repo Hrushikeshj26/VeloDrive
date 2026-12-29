@@ -117,14 +117,14 @@ const Home = () => {
 
   return (
     <main className="bg-bg mx-4 text-ink sm:mx-8 lg:mx-50">
-      {/* HERO — blueprint drawing area */}
+      {/* HERO — clean blueprint header */}
       <section className="relative overflow-hidden border-b border-border bp-grid px-5 pt-10 pb-10 sm:px-8 lg:pt-14 lg:pb-14">
-        <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-4">
           {/* Left: Content */}
-          <div className="flex flex-col items-start text-left lg:col-span-6 xl:col-span-5">
-            <div className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1.5">
-              <span className="h-1.5 w-1.5 bg-accent" />
-              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-muted">
+          <div className="flex flex-col items-start text-left lg:col-span-5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3.5 py-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-accent">
                 Self-drive &amp; driver rentals
               </span>
             </div>
@@ -143,7 +143,7 @@ const Home = () => {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to="/cars"
-                className="inline-flex items-center gap-2 rounded-md border border-accent bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:border-accent-hover hover:bg-accent-hover"
+                className="inline-flex items-center gap-2 rounded-lg border border-accent bg-accent px-5 py-3 text-sm font-semibold text-accent-ink shadow-sm shadow-accent/25 transition hover:border-accent-hover hover:bg-accent-hover"
               >
                 Explore fleet
                 <ArrowRight size={16} />
@@ -151,14 +151,14 @@ const Home = () => {
 
               <a
                 href="#how-it-works"
-                className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:border-accent/50 hover:bg-bg"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface/80 px-5 py-3 text-sm font-semibold text-ink backdrop-blur transition hover:border-accent/40 hover:bg-surface"
               >
                 How it works
               </a>
             </div>
 
             {/* Quick stats / trust strip */}
-            <div className="mt-9 grid w-full max-w-md grid-cols-3 divide-x divide-border border border-border bg-surface">
+            <div className="mt-9 grid w-full max-w-md grid-cols-3 divide-x divide-border overflow-hidden rounded-xl border border-border/70 bg-surface/80 backdrop-blur">
               <div className="px-4 py-3.5">
                 <p className="font-mono text-2xl font-semibold tracking-tight text-ink">
                   {loading ? "…" : `${cars.length}+`}
@@ -186,59 +186,39 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Right: Framed car drawing */}
-          <div className="relative w-full lg:col-span-6 xl:col-span-7">
-            <div className="relative border border-border bg-surface p-3 sm:p-4">
-              <CornerMarks />
+          {/* Right: Unframed, large hero car */}
+          <div className="relative flex w-full items-center justify-center lg:col-span-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            >
+              <div className="h-64 w-64 rounded-full bg-accent/15 blur-3xl sm:h-80 sm:w-80 lg:h-[30rem] lg:w-[30rem]" />
+            </div>
 
-              <div className="relative bp-grid border border-border bg-bg p-4 sm:p-6">
-                <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-subtle">
-                  <span>Fig. 01 — Self-drive fleet</span>
-                  <span>Belagavi / KA</span>
-                </div>
+            <img
+              src={CarImg}
+              alt="VeloDrive rental car"
+              className="relative z-10 h-auto w-full max-w-lg object-contain drop-shadow-2xl sm:max-w-xl lg:max-w-none lg:scale-[1.06] xl:scale-[1.12]"
+            />
 
-                <div className="relative flex items-center justify-center py-4 sm:py-6">
-                  <img
-                    src={CarImg}
-                    alt="VeloDrive rental car"
-                    className="relative z-10 h-auto w-full max-w-xl object-contain"
-                  />
-                </div>
+            <div className="pointer-events-none absolute top-3 right-2 z-20 hidden items-center gap-2 rounded-full border border-border/70 bg-surface/85 px-3.5 py-1.5 shadow-sm backdrop-blur sm:flex lg:top-4 lg:right-0">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+                Ready for pickup
+              </span>
+            </div>
 
-                <div className="grid gap-2 border-t border-border pt-4 sm:grid-cols-2">
-                  <div className="flex items-center gap-2.5 border border-border bg-surface px-3 py-2.5">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-border bg-bg text-accent">
-                      <ShieldCheck size={15} />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold text-ink">
-                        Verified fleet
-                      </p>
-                      <p className="text-[11px] text-ink-subtle">
-                        Ready for every trip
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2.5 border border-border bg-surface px-3 py-2.5">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-border bg-bg text-accent">
-                      <Wallet size={15} />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold text-ink">
-                        Zero hidden fees
-                      </p>
-                      <p className="text-[11px] text-ink-subtle">
-                        Transparent pricing
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-ink-subtle">
-                <span>Ready for pickup</span>
-                <span>24 / 7 support</span>
+            <div className="pointer-events-none absolute bottom-3 left-2 z-20 hidden items-center gap-2.5 rounded-full border border-border/70 bg-surface/85 py-2 pr-4 pl-2 shadow-lg backdrop-blur sm:flex lg:bottom-6 lg:left-0">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                <ShieldCheck size={16} />
+              </span>
+              <div>
+                <p className="text-xs font-semibold leading-4 text-ink">
+                  Verified fleet
+                </p>
+                <p className="text-[10px] leading-4 text-ink-muted">
+                  Zero hidden fees
+                </p>
               </div>
             </div>
           </div>
